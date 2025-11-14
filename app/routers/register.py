@@ -2,7 +2,7 @@ from schemas import RegisterUser
 from database import get_session
 from models import User
 from fastapi import APIRouter, Depends
-from sqlalchemy import Session
+from sqlalchemy.orm import Session
 from utils import hash_password
 
 register_router = APIRouter()
