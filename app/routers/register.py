@@ -1,0 +1,22 @@
+from schemas import RegisterUser
+from database import get_session
+from models import User
+from fastapi import APIRouter, Depends
+from sqlalchemy import Session
+from utils import hash_password
+
+register_router = APIRouter()
+
+@register_router.post("/register")
+def register_route(user: RegisterUser, session: Session = Depends(get_session)):
+    user_in_db = session.query(User).filter(User.username == user.username).first()
+
+    if user_in_db:
+        return {"error": "Username already taken"}
+    
+    hashed = hash_password(user.password)
+    new_user = User(username=user.username, hash_password=hashed)
+    session.add(new_user)
+    session.commit()
+
+    return {"message": "User created successfully"}

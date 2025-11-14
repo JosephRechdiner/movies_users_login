@@ -8,7 +8,7 @@ class User(Base):
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True)
-    usename = Column(String(50), unique=True, nullable=False)
+    username = Column(String(50), unique=True, nullable=False)
     hashed_password = Column(String(50), nullable=False)
 
     movies = relationship("Movie", back_populates="user")
