@@ -2,9 +2,9 @@ from passlib.hash import bcrypt
 from jose import jwt, JWTError, exceptions
 from datetime import datetime, timedelta
 from fastapi import HTTPException, Header, Depends
-from database import get_session
+from app.database import get_session
 from sqlalchemy.orm import Session
-from models import User
+from app.models import User
 
 
 SECRET_KEY = "my_secret_key"

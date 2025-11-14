@@ -1,9 +1,9 @@
-from schemas import RegisterUser
-from database import get_session
-from models import User
+from app.schemas import RegisterUser
+from app.database import get_session
+from app.models import User
 from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
-from utils import hash_password
+from app.utils import hash_password
 
 register_router = APIRouter()
 
@@ -15,7 +15,7 @@ def register_route(user: RegisterUser, session: Session = Depends(get_session)):
         raise HTTPException(status_code=404, detail="Username already in used")
         
     hashed = hash_password(user.password)
-    new_user = User(username=user.username, hash_password=hashed)
+    new_user = User(username=user.username, hashed_password=hashed)
     session.add(new_user)
     session.commit()
 

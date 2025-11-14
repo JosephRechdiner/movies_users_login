@@ -1,9 +1,9 @@
 from fastapi import APIRouter, HTTPException, Depends 
 from sqlalchemy.orm import Session
-from schemas import LoginUser
-from database import get_session
-from models import User
-from utils import verify_password, create_token
+from app.schemas import LoginUser
+from app.database import get_session
+from app.models import User
+from app.utils import verify_password, create_token
 
 login_router = APIRouter()
 
