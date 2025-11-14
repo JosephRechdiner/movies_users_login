@@ -1,10 +1,21 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, HTTPException, Depends 
 from sqlalchemy.orm import Session
 from schemas import LoginUser
 from database import get_session
+from models import User
+from utils import verify_password, create_token
 
 login_router = APIRouter()
 
 @login_router.post("/login")
 def login_route(user: LoginUser, session: Session = Depends(get_session)):
-    pass
+    user_in_database = session.query(User).filter(User.username == user.username).first()
+
+    if not user_in_database:
+        raise HTTPException(status_code=401, detail="User not found")
+    
+    if not verify_password(user.password, user_in_database.hashed_password):
+        raise HTTPException(status_code=401, detail="Invalid credentials")
+    
+    token = create_token(user.username)
+    return {"access_token": token, "token_type": "bearer"}

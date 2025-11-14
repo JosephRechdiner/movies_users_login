@@ -1,7 +1,46 @@
 from passlib.hash import bcrypt
+from jose import jwt, JWTError, exceptions
+from datetime import datetime, timedelta
+from fastapi import HTTPException, Header, Depends
+from database import get_session
+from sqlalchemy.orm import Session
+from models import User
+
+
+SECRET_KEY = "my_secret_key"
+ALGORITHM = "HS256"
+
 
 def hash_password(password: str) -> str:
     return bcrypt.hash(password[:72])
 
 def verify_password(password: str, hashed_password: str) -> bool:
     return bcrypt.verify(password, hashed_password)
+
+
+def create_token(username: str):
+    payload = {"sub": username, "exp": datetime.utcnow() + timedelta(hours=1)}
+    token = jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+    return token
+
+def verify_token(token: str):
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        return payload
+    except JWTError:
+        raise HTTPException(status_code=401, detail="Token issue")
+    
+
+def get_token_from_header(authorization: str = Header(...)):
+    if not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Invalid token header")
+    token = authorization[len("Bearer "):]
+    return token
+
+def get_curreמt_user(token: str = Depends(get_token_from_header), session: Session = Depends(get_session)):
+    payload = verify_token(token)
+    username = payload.get("sub")
+    user = session.query(User).filter(User.username == username).first()
+    if not user:
+        raise HTTPException(status_code=401, detail="User not found")
+    return user
