@@ -5,7 +5,9 @@ from app.database import get_session
 from app.models import User
 from app.utils import verify_password, create_token
 
+
 login_router = APIRouter()
+
 
 @login_router.post("/login")
 def login_route(user: LoginUser, session: Session = Depends(get_session)):

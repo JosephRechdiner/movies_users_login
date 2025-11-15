@@ -6,7 +6,9 @@ from app.utils import get_current_user
 from app.models import Movie, User
 from typing import List
 
+
 movies_router = APIRouter()
+
 
 @movies_router.post("/add-movie")
 def add_movie(
@@ -34,6 +36,7 @@ def get_users_movies(
     movies = session.query(Movie).filter(Movie.user_id == user.id).all()
     return movies
 
+
 @movies_router.delete("/delete-movie/{movie_id}")
 def delete_movie(
     user = Depends(get_current_user),
@@ -50,6 +53,7 @@ def delete_movie(
     session.commit()
     return {"msg": "movie deleted successfuly"}
 
+
 @movies_router.patch("/update-movie-status/{movie_id}")
 def update_movie(
     user = Depends(get_current_user),
@@ -64,7 +68,4 @@ def update_movie(
     
     movie_to_update.watched = True
     session.commit()
-    return {"msg": "Movie marked as watched"}
-
-
-    
+    return {"msg": "Movie marked as watched"}    

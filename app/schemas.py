@@ -1,6 +1,5 @@
 from pydantic import BaseModel
 from typing import Optional
-from fastapi import FastAPI
 
 class RegisterUser(BaseModel):
     username: str
@@ -23,4 +22,3 @@ class CreateMovie(BaseModel):
     title : str
     watched : bool = False
     description : Optional[str] = None
-

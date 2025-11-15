@@ -7,4 +7,3 @@ app = FastAPI()
 app.include_router(register_router, prefix="/auth")
 app.include_router(login_router, prefix="/auth")
 app.include_router(movies_router, prefix="/movies")
-

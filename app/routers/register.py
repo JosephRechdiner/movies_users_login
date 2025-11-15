@@ -5,7 +5,9 @@ from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
 from app.utils import hash_password
 
+
 register_router = APIRouter()
+
 
 @register_router.post("/register")
 def register_route(user: RegisterUser, session: Session = Depends(get_session)):

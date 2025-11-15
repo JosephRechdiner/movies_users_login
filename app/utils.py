@@ -8,7 +8,6 @@ from app.models import User
 from fastapi.security.api_key import APIKeyHeader
 
 
-
 SECRET_KEY = "my_secret_key"
 ALGORITHM = "HS256"
 

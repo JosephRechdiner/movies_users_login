@@ -1,6 +1,7 @@
 from sqlalchemy.orm import declarative_base, relationship
 from sqlalchemy import Column, String, Integer, Boolean, Float, ForeignKey
 
+
 Base = declarative_base()
 
 
@@ -24,5 +25,3 @@ class Movie(Base):
     user_id = Column(Integer, ForeignKey("users.id"))
 
     user = relationship("User", back_populates="movies")
-
-
