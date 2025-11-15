@@ -21,7 +21,6 @@ class Movie(Base):
     title = Column(String(50))
     description = Column(String(100), nullable=True)
     watched = Column(Boolean, default=False, nullable=False)
-    rating = Column(Float, nullable=True)
     user_id = Column(Integer, ForeignKey("users.id"))
 
     user = relationship("User", back_populates="movies")

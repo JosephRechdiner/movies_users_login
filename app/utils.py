@@ -1,10 +1,12 @@
 from passlib.hash import bcrypt
 from jose import jwt, JWTError, exceptions
 from datetime import datetime, timedelta
-from fastapi import HTTPException, Header, Depends
+from fastapi import HTTPException, Header, Depends, Security
 from app.database import get_session
 from sqlalchemy.orm import Session
 from app.models import User
+from fastapi.security.api_key import APIKeyHeader
+
 
 
 SECRET_KEY = "my_secret_key"
@@ -37,11 +39,14 @@ def verify_token(token: str):
 
 # GETTING TOKEN FROM HEADER AND RETURNIN USER FOR OPERATIOS
 
-def get_token_from_header(authorization: str = Header(...)):
+api_key_header = APIKeyHeader(name="Authorization", auto_error=True)
+
+def get_token_from_header(authorization: str = Security(api_key_header)):
     if not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Invalid token header")
     token = authorization[len("Bearer "):]
     return token
+
 
 def get_current_user(token: str = Depends(get_token_from_header), session: Session = Depends(get_session)):
     payload = verify_token(token)
