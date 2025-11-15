@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from app.models import Base, User, Movie
+from app.models import Base
 
 PATH = 'sqlite:///data.db'
 

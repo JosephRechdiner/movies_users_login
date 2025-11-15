@@ -11,12 +11,16 @@ SECRET_KEY = "my_secret_key"
 ALGORITHM = "HS256"
 
 
+# HASHING THE PASSWORD
+
 def hash_password(password: str) -> str:
     return bcrypt.hash(password[:72])
 
 def verify_password(password: str, hashed_password: str) -> bool:
     return bcrypt.verify(password, hashed_password)
 
+
+# CREATEING TOKEN AND VERIFY
 
 def create_token(username: str):
     payload = {"sub": username, "exp": datetime.utcnow() + timedelta(hours=1)}
@@ -31,13 +35,15 @@ def verify_token(token: str):
         raise HTTPException(status_code=401, detail="Token issue")
     
 
+# GETTING TOKEN FROM HEADER AND RETURNIN USER FOR OPERATIOS
+
 def get_token_from_header(authorization: str = Header(...)):
     if not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Invalid token header")
     token = authorization[len("Bearer "):]
     return token
 
-def get_curreמt_user(token: str = Depends(get_token_from_header), session: Session = Depends(get_session)):
+def get_current_user(token: str = Depends(get_token_from_header), session: Session = Depends(get_session)):
     payload = verify_token(token)
     username = payload.get("sub")
     user = session.query(User).filter(User.username == username).first()
